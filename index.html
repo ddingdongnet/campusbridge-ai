@@ -1,0 +1,210 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusBridge AI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 50% 15%, #172554, transparent 55%),
+    #080d1b;
+}
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #25304a;
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #60a5fa;
+}
+
+.beta {
+  color: #67e8a5;
+  font-size: 11px;
+  border: 1px solid #287b59;
+  padding: 7px 12px;
+  border-radius: 20px;
+}
+
+main {
+  max-width: 720px;
+  margin: 75px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 62px);
+  margin-bottom: 15px;
+}
+
+h1 span {
+  color: #60a5fa;
+}
+
+.subtitle {
+  color: #a7b3c9;
+  line-height: 1.7;
+  margin-bottom: 38px;
+}
+
+.panel {
+  background: #141e34;
+  border: 1px solid #344463;
+  border-radius: 18px;
+  padding: 24px;
+  text-align: left;
+  box-shadow: 0 0 35px #1d4ed822;
+}
+
+label {
+  display: block;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+textarea {
+  width: 100%;
+  min-height: 145px;
+  resize: vertical;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #344463;
+  background: #0b1222;
+  color: white;
+  font-size: 15px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+button {
+  flex: 1;
+  min-width: 125px;
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #3b82f6;
+}
+
+#result {
+  display: none;
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: #0b1222;
+  color: #bfdbfe;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  text-align: center;
+  color: #77849c;
+  font-size: 12px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌍 CampusBridge AI</div>
+  <div class="beta">BETA VERSION</div>
+</header>
+
+<main>
+
+  <h1>
+    Your life abroad,<br>
+    <span>made easier.</span>
+  </h1>
+
+  <p class="subtitle">
+    Your intelligent companion for international
+    student life. Break language barriers and
+    navigate university life with confidence.
+  </p>
+
+  <div class="panel">
+
+    <label for="message">
+      What do you need help with?
+    </label>
+
+    <textarea id="message"
+      placeholder="Paste your university message here..."></textarea>
+
+    <div class="buttons">
+      <button onclick="demo('translate')">Translate</button>
+      <button onclick="demo('explain')">Explain</button>
+      <button onclick="demo('reply')">Generate Reply</button>
+    </div>
+
+    <div id="result"></div>
+
+  </div>
+</main>
+
+<footer>
+  YOUR BRIDGE TO THE WORLD 🌍
+  <br><br>
+  © 2026 CampusBridge AI
+</footer>
+
+<script>
+function demo(action) {
+  const message = document
+    .getElementById("message").value.trim();
+
+  const result = document.getElementById("result");
+
+  if (!message) {
+    result.style.display = "block";
+    result.textContent = "Please enter a message first.";
+    return;
+  }
+
+  result.style.display = "block";
+
+  const messages = {
+    translate: "Translation feature is coming soon!",
+    explain: "AI explanation feature is coming soon!",
+    reply: "AI reply assistant is coming soon!"
+  };
+
+  result.textContent = messages[action];
+}
+</script>
+
+</body>
+</html>
