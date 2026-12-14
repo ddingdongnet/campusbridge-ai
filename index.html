@@ -212,15 +212,7 @@ runButton.addEventListener("click", () => {
 
   result.textContent = response;
 });
-if (!input.value.trim()) {
-result.textContent = "Please enter some text first.";
-} else {
-result.textContent =
-"AI connection is not configured yet. Your request is ready for the next development stage.";
-}
-result.classList.remove("hidden");
-copyButton.classList.add("hidden");
-});
+
 
 copyButton.addEventListener("click", async () => {
 try {
