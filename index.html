@@ -4,137 +4,210 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1b">
 <title>CampusBridge AI</title>
 <style>
 *{box-sizing:border-box}
 body{
 margin:0;
-font-family:Arial,sans-serif;
+padding:24px 16px;
 background:#080d1b;
 color:#f4f6ff;
-min-height:100vh;
-padding:28px 16px;
+font-family:Arial,sans-serif;
 }
-.container{max-width:760px;margin:50px auto}
-.logo{color:#7c9cff;font-size:15px;font-weight:bold;letter-spacing:2px}
-h1{font-size:42px;margin:20px 0 12px}
-.subtitle{color:#aab4ce;line-height:1.6}
+.container{max-width:760px;margin:35px auto}
+.logo{font-size:15px;font-weight:bold;letter-spacing:2px;color:#8daaff}
+h1{font-size:40px;line-height:1.15;margin:24px 0 12px}
+.subtitle{color:#aab6d0;line-height:1.6}
 .panel{
-margin-top:32px;
-padding:24px;
-background:#111a2e;
-border:1px solid #263653;
+margin-top:30px;padding:22px;
+background:#111a2e;border:1px solid #293955;
 border-radius:18px;
 }
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
 .tab{
-background:#1b2944;
-color:#dce5ff;
-border:1px solid #344565;
-padding:11px 15px;
-border-radius:9px;
-cursor:pointer;
+padding:11px 13px;border-radius:9px;
+border:1px solid #344565;background:#1b2944;
+color:#dce5ff;cursor:pointer;
 }
-.tab.active{background:#4269d6;border-color:#4269d6;color:white}
-textarea{
-width:100%;
-min-height:145px;
-resize:vertical;
-padding:15px;
-border-radius:10px;
-border:1px solid #344565;
-background:#091326;
-color:white;
-font-size:15px;
-outline:none;
+.tab.active{background:#5278e8;color:white;border-color:#5278e8}
+label{display:block;color:#aab6d0;font-size:12px;margin:15px 0 8px}
+select,textarea{
+width:100%;padding:13px;border-radius:10px;
+background:#091326;color:white;
+border:1px solid #344565;font-size:15px;
 }
-textarea:focus{border-color:#789aff}
-button.primary{
-margin-top:16px;
-width:100%;
-padding:14px;
-border:0;
-border-radius:10px;
-background:#557cf0;
-color:white;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
+textarea{min-height:135px;resize:vertical}
+select:focus,textarea:focus{outline:1px solid #789aff}
+.language-row{
+display:grid;grid-template-columns:1fr auto 1fr;
+gap:10px;align-items:end;
 }
-button.primary:active{opacity:.8}
-#result{
-display:none;
-margin-top:18px;
-padding:16px;
-border-radius:10px;
-background:#0b1427;
-border:1px solid #344565;
-color:#cbd7f5;
-line-height:1.6;
-white-space:pre-wrap;
+.swap{
+height:43px;width:43px;border-radius:10px;
+border:1px solid #344565;background:#1b2944;
+color:white;font-size:20px;cursor:pointer;
 }
-.note{font-size:12px;color:#8492ae;margin-top:22px}
+.primary,.secondary{
+padding:14px;border-radius:10px;
+font-size:15px;font-weight:bold;cursor:pointer;
+}
+.primary{
+width:100%;margin-top:17px;
+border:0;background:#557cf0;color:white;
+}
+.secondary{
+border:1px solid #344565;background:#1b2944;
+color:white;margin-top:12px;
+}
+.output{
+margin-top:20px;padding:16px;
+min-height:100px;border-radius:10px;
+background:#091326;border:1px solid #344565;
+color:#dce5ff;white-space:pre-wrap;line-height:1.6;
+}
+.hidden{display:none}
+.note{font-size:12px;color:#8492ae;line-height:1.5}
 footer{margin-top:35px;color:#64718d;font-size:12px}
 @media(max-width:500px){
 h1{font-size:34px}
-.panel{padding:17px}
+.panel{padding:16px}
+.tabs{gap:6px}
+.tab{font-size:12px;padding:10px}
 }
 </style>
 </head>
 <body>
 <div class="container">
+
 <div class="logo">CAMPUSBRIDGE AI</div>
+
 <h1>Your life abroad,<br>made easier.</h1>
 <p class="subtitle">
-An AI assistant designed to help international students
-understand, communicate and adapt.
+One intelligent companion for international students worldwide.
 </p>
 
 <div class="panel">
+
 <div class="tabs">
-<button class="tab active" onclick="setMode('translate',this)">Translate</button>
-<button class="tab" onclick="setMode('explain',this)">Explain</button>
-<button class="tab" onclick="setMode('reply',this)">Generate Reply</button>
+<button class="tab active" data-mode="translate">Translate</button>
+<button class="tab" data-mode="explain">Explain</button>
+<button class="tab" data-mode="reply">Generate Reply</button>
 </div>
 
-<textarea id="userText" placeholder="Enter your text here..."></textarea>
-<button class="primary" onclick="runFeature()">Continue</button>
-<div id="result"></div>
-<p class="note">CampusBridge AI · Beta version</p>
+<section id="translateSection">
+<div class="language-row">
+<div>
+<label for="fromLang">FROM</label>
+<select id="fromLang">
+<option value="English">🇬🇧 English</option>
+<option value="Chinese">🇨🇳 Chinese</option>
+<option value="Russian">🇷🇺 Russian</option>
+<option value="Uzbek">🇺🇿 Uzbek</option>
+</select>
 </div>
 
-<footer>© 2026 CampusBridge AI. Built for students worldwide.</footer>
+<button class="swap" id="swapButton" aria-label="Swap languages">⇄</button>
+
+<div>
+<label for="toLang">TO</label>
+<select id="toLang">
+<option value="Chinese">🇨🇳 Chinese</option>
+<option value="English">🇬🇧 English</option>
+<option value="Russian">🇷🇺 Russian</option>
+<option value="Uzbek">🇺🇿 Uzbek</option>
+</select>
+</div>
+</div>
+</section>
+
+<label for="userText" id="inputLabel">YOUR TEXT</label>
+<textarea id="userText" placeholder="Enter text you want to translate..."></textarea>
+
+<button class="primary" id="runButton">Translate</button>
+
+<div id="result" class="output hidden" aria-live="polite">
+Your result will appear here.
+</div>
+
+<button class="secondary hidden" id="copyButton">Copy result</button>
+
+<p class="note">
+CampusBridge AI is currently in development.
+AI connection will be added in a future update.
+</p>
+</div>
+
+<footer>© 2026 CampusBridge AI · Built for students worldwide.</footer>
 </div>
 
 <script>
-let currentMode="translate";
+let currentMode = "translate";
 
-function setMode(mode,button){
-currentMode=mode;
-document.querySelectorAll(".tab").forEach(tab=>tab.classList.remove("active"));
-button.classList.add("active");
+const tabs = document.querySelectorAll(".tab");
+const input = document.getElementById("userText");
+const result = document.getElementById("result");
+const runButton = document.getElementById("runButton");
+const copyButton = document.getElementById("copyButton");
+const translateSection = document.getElementById("translateSection");
+const inputLabel = document.getElementById("inputLabel");
 
-const input=document.getElementById("userText");
-const placeholders={
-translate:"Enter text you want to translate...",
-explain:"Enter a word, sentence or topic you want explained...",
-reply:"Describe the message you need help replying to..."
+const placeholders = {
+translate: "Enter text you want to translate...",
+explain: "Enter a word, sentence or topic you want explained...",
+reply: "Describe the message you need help replying to..."
 };
-input.placeholder=placeholders[mode];
-document.getElementById("result").style.display="none";
-}
 
-function runFeature(){
-const input=document.getElementById("userText").value.trim();
-const result=document.getElementById("result");
+const buttonLabels = {
+translate: "Translate",
+explain: "Explain",
+reply: "Generate Reply"
+};
 
-if(!input){
-result.textContent="Please enter some text first.";
-}else{
-result.textContent="Your request is ready. AI connection is not configured yet.";
+tabs.forEach(tab => {
+tab.addEventListener("click", () => {
+currentMode = tab.dataset.mode;
+
+tabs.forEach(item => item.classList.remove("active"));
+tab.classList.add("active");
+
+translateSection.classList.toggle("hidden", currentMode !== "translate");
+inputLabel.textContent = currentMode === "translate" ? "YOUR TEXT" : "YOUR QUESTION OR MESSAGE";
+input.placeholder = placeholders[currentMode];
+runButton.textContent = buttonLabels[currentMode];
+
+result.classList.add("hidden");
+copyButton.classList.add("hidden");
+});
+});
+
+document.getElementById("swapButton").addEventListener("click", () => {
+const from = document.getElementById("fromLang");
+const to = document.getElementById("toLang");
+const previous = from.value;
+from.value = to.value;
+to.value = previous;
+});
+
+runButton.addEventListener("click", () => {
+if (!input.value.trim()) {
+result.textContent = "Please enter some text first.";
+} else {
+result.textContent =
+"AI connection is not configured yet. Your request is ready for the next development stage.";
 }
-result.style.display="block";
+result.classList.remove("hidden");
+copyButton.classList.add("hidden");
+});
+
+copyButton.addEventListener("click", async () => {
+try {
+await navigator.clipboard.writeText(result.textContent);
+copyButton.textContent = "Copied!";
+} catch {
+copyButton.textContent = "Copy unavailable";
 }
+});
 </script>
 </body>
 </html>
