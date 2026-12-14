@@ -190,6 +190,28 @@ to.value = previous;
 });
 
 runButton.addEventListener("click", () => {
+  const text = input.value.trim();
+
+  if (!text) {
+    result.textContent = "Please enter some text first.";
+    return;
+  }
+
+  let response = "";
+
+  if (currentMode === "translate") {
+    response = "Demo translation\n\nYour text: " + text +
+      "\n\nTranslation feature is coming soon.";
+  } else if (currentMode === "explain") {
+    response = "Simple explanation demo\n\nYour text: " + text +
+      "\n\nAI explanations are coming soon.";
+  } else {
+    response = "Reply assistant demo\n\nYour text: " + text +
+      "\n\nAI reply generation is coming soon.";
+  }
+
+  result.textContent = response;
+});
 if (!input.value.trim()) {
 result.textContent = "Please enter some text first.";
 } else {
