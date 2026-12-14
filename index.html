@@ -141,86 +141,86 @@ AI connection will be added in a future update.
 <footer>© 2026 CampusBridge AI · Built for students worldwide.</footer>
 </div>
 
+
 <script>
-let currentMode = "translate";
+document.addEventListener("DOMContentLoaded", () => {
+  let currentMode = "translate";
 
-const tabs = document.querySelectorAll(".tab");
-const input = document.getElementById("userText");
-const result = document.getElementById("result");
-const runButton = document.getElementById("runButton");
-const copyButton = document.getElementById("copyButton");
-const translateSection = document.getElementById("translateSection");
-const inputLabel = document.getElementById("inputLabel");
+  const tabs = document.querySelectorAll(".tab");
+  const input = document.getElementById("userText");
+  const result = document.getElementById("result");
+  const runButton = document.getElementById("runButton");
+  const copyButton = document.getElementById("copyButton");
+  const translateSection = document.getElementById("translateSection");
+  const inputLabel = document.getElementById("inputLabel");
 
-const placeholders = {
-translate: "Enter text you want to translate...",
-explain: "Enter a word, sentence or topic you want explained...",
-reply: "Describe the message you need help replying to..."
-};
+  const placeholders = {
+    translate: "Enter text you want to translate...",
+    explain: "Enter a word, sentence or topic you want explained...",
+    reply: "Describe the message you need help replying to..."
+  };
 
-const buttonLabels = {
-translate: "Translate",
-explain: "Explain",
-reply: "Generate Reply"
-};
+  const buttonLabels = {
+    translate: "Translate",
+    explain: "Explain",
+    reply: "Generate Reply"
+  };
 
-tabs.forEach(tab => {
-tab.addEventListener("click", () => {
-currentMode = tab.dataset.mode;
+  tabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      currentMode = tab.dataset.mode;
 
-tabs.forEach(item => item.classList.remove("active"));
-tab.classList.add("active");
+      tabs.forEach(item => item.classList.remove("active"));
+      tab.classList.add("active");
 
-translateSection.classList.toggle("hidden", currentMode !== "translate");
-inputLabel.textContent = currentMode === "translate" ? "YOUR TEXT" : "YOUR QUESTION OR MESSAGE";
-input.placeholder = placeholders[currentMode];
-runButton.textContent = buttonLabels[currentMode];
+      translateSection.classList.toggle("hidden", currentMode !== "translate");
+      inputLabel.textContent = currentMode === "translate"
+        ? "YOUR TEXT"
+        : "YOUR QUESTION OR MESSAGE";
+      input.placeholder = placeholders[currentMode];
+      runButton.textContent = buttonLabels[currentMode];
 
-result.classList.add("hidden");
-copyButton.classList.add("hidden");
-});
-});
+      result.classList.add("hidden");
+      copyButton.classList.add("hidden");
+    });
+  });
 
-document.getElementById("swapButton").addEventListener("click", () => {
-const from = document.getElementById("fromLang");
-const to = document.getElementById("toLang");
-const previous = from.value;
-from.value = to.value;
-to.value = previous;
-});
+  document.getElementById("swapButton").addEventListener("click", () => {
+    const from = document.getElementById("fromLang");
+    const to = document.getElementById("toLang");
+    const previous = from.value;
+    from.value = to.value;
+    to.value = previous;
+  });
 
-runButton.addEventListener("click", () => {
-  const text = input.value.trim();
+  runButton.addEventListener("click", () => {
+    const text = input.value.trim();
 
-  if (!text) {
-    result.textContent = "Please enter some text first.";
-    return;
-  }
+    if (!text) {
+      result.textContent = "Please enter some text first.";
+    } else if (currentMode === "translate") {
+      result.textContent = "Demo translation\n\nYour text: " + text +
+        "\n\nTranslation feature is coming soon.";
+    } else if (currentMode === "explain") {
+      result.textContent = "Simple explanation demo\n\nYour text: " + text +
+        "\n\nAI explanations are coming soon.";
+    } else {
+      result.textContent = "Reply assistant demo\n\nYour text: " + text +
+        "\n\nAI reply generation is coming soon.";
+    }
 
-  let response = "";
+    result.classList.remove("hidden");
+    copyButton.classList.remove("hidden");
+  });
 
-  if (currentMode === "translate") {
-    response = "Demo translation\n\nYour text: " + text +
-      "\n\nTranslation feature is coming soon.";
-  } else if (currentMode === "explain") {
-    response = "Simple explanation demo\n\nYour text: " + text +
-      "\n\nAI explanations are coming soon.";
-  } else {
-    response = "Reply assistant demo\n\nYour text: " + text +
-      "\n\nAI reply generation is coming soon.";
-  }
-
-  result.textContent = response;
-});
-
-
-copyButton.addEventListener("click", async () => {
-try {
-await navigator.clipboard.writeText(result.textContent);
-copyButton.textContent = "Copied!";
-} catch {
-copyButton.textContent = "Copy unavailable";
-}
+  copyButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(result.textContent);
+      copyButton.textContent = "Copied!";
+    } catch {
+      copyButton.textContent = "Copy unavailable";
+    }
+  });
 });
 </script>
 </body>
