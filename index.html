@@ -100,10 +100,11 @@ One intelligent companion for international students worldwide.
 <div>
 <label for="fromLang">FROM</label>
 <select id="fromLang">
-<option value="English">🇬🇧 English</option>
-<option value="Chinese">🇨🇳 Chinese</option>
-<option value="Russian">🇷🇺 Russian</option>
-<option value="Uzbek">🇺🇿 Uzbek</option>
+  <option value="Auto">✨ Auto Detect</option>
+  <option value="English">🇬🇧 English</option>
+  <option value="Chinese">🇨🇳 Chinese</option>
+  <option value="Russian">🇷🇺 Russian</option>
+  <option value="Uzbek">🇺🇿 Uzbek</option>
 </select>
 </div>
 
@@ -147,6 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentMode = "translate";
 
   const tabs = document.querySelectorAll(".tab");
+  
   const input = document.getElementById("userText");
   const result = document.getElementById("result");
   const runButton = document.getElementById("runButton");
@@ -208,7 +210,7 @@ runButton.addEventListener("click", async () => {
   copyButton.classList.add("hidden");
 
   if (currentMode === "translate") {
-    const from = document.getElementById("fromLang").value;
+    let from = document.getElementById("fromLang").value;
     const to = document.getElementById("toLang").value;
 
     const codes = {
@@ -224,6 +226,27 @@ runButton.addEventListener("click", async () => {
       result.textContent = "Please use a shorter text (maximum 500 bytes).";
     } else {
       try {
+if (from === "Auto") {
+  const { franc } = await import("https://esm.sh/franc-min@6.2.0?bundle");
+
+  const detected = franc(text, {
+    only: ["eng", "cmn", "rus", "uzn"]
+  });
+
+  const detectedLanguages = {
+    eng: "English",
+    cmn: "Chinese",
+    rus: "Russian",
+    uzn: "Uzbek"
+  };
+
+  from = detectedLanguages[detected];
+
+  if (!from) {
+    result.textContent = "Could not detect the language. Please select it manually.";
+    return;
+  }
+  }
         const params = new URLSearchParams({
           q: text,
           langpair: codes[from] + "|" + codes[to]
