@@ -227,6 +227,10 @@ runButton.addEventListener("click", async () => {
     } else {
       try {
 if (from === "Auto") {
+if (text.trim().length < 5) {
+  result.textContent = "Text is too short. Please enter at least 5 characters or select the language manually.";
+  return;
+}
   const { franc } = await import("https://esm.sh/franc-min@6.2.0?bundle");
 
   const detected = franc(text, {
