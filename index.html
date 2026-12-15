@@ -188,6 +188,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const copyButton = document.getElementById("copyButton");
   const translateSection = document.getElementById("translateSection");
   const inputLabel = document.getElementById("inputLabel");
+  const swapButton = document.getElementById("swapButton");
+const fromLang = document.getElementById("fromLang");
+const toLang = document.getElementById("toLang");
   const historyList = document.getElementById("historyList");
   let translationHistory = JSON.parse(localStorage.getItem("translationHistory") || "[]");
   const clearHistoryButton = document.getElementById("clearHistoryButton");
@@ -233,6 +236,20 @@ renderHistory();
   translationHistory = [];
   localStorage.removeItem("translationHistory");
   renderHistory();
+});
+  swapButton.addEventListener("click", () => {
+  if (fromLang.value === "Auto") {
+    return;
+  }
+
+  const temp = fromLang.value;
+  fromLang.value = toLang.value;
+  toLang.value = temp;
+
+  input.value = "";
+  result.textContent = "";
+  result.classList.add("hidden");
+  copyButton.classList.add("hidden");
 });
   const placeholders = {
    translate: "Enter text you want to translate...",
