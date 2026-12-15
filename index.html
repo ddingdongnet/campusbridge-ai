@@ -230,8 +230,9 @@ if (from === "Auto") {
   const { franc } = await import("https://esm.sh/franc-min@6.2.0?bundle");
 
   const detected = franc(text, {
-    only: ["eng", "cmn", "rus", "uzn"]
-  });
+  only: ["eng", "cmn", "rus", "uzn"],
+  minLength: 5
+});
 
   const detectedLanguages = {
     eng: "English",
