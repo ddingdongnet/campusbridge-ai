@@ -161,6 +161,7 @@ Your result will appear here.
 <button class="secondary hidden" id="copyButton">Copy result</button>
 <section class="history-section">
   <h2>Translation History</h2>
+<button class="secondary" id="clearHistoryButton">Clear History</button>
   <div id="historyList">
     <p class="note">No translations yet.</p>
   </div>
@@ -189,6 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const inputLabel = document.getElementById("inputLabel");
   const historyList = document.getElementById("historyList");
   let translationHistory = JSON.parse(localStorage.getItem("translationHistory") || "[]");
+  const clearHistoryButton = document.getElementById("clearHistoryButton");
   function renderHistory() {
   if (translationHistory.length === 0) {
     historyList.innerHTML = '<p class="note">No translations yet.</p>';
@@ -216,6 +218,11 @@ document.addEventListener("DOMContentLoaded", () => {
 }
 
 renderHistory();
+ clearHistoryButton.addEventListener("click", () => {
+  translationHistory = [];
+  localStorage.removeItem("translationHistory");
+  renderHistory();
+});
   const placeholders = {
    translate: "Enter text you want to translate...",
     explain: "Enter a word, sentence or topic you want explained...",
