@@ -203,6 +203,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const entry = document.createElement("div");
     entry.className = "history-item";
 
+    entry.style.cursor = "pointer";
+entry.title = "Click to reuse this translation";
+
+entry.addEventListener("click", () => {
+  input.value = item.original;
+  document.getElementById("fromLang").value = item.from;
+  document.getElementById("toLang").value = item.to;
+  result.textContent = item.translated;
+  result.classList.remove("hidden");
+  copyButton.classList.remove("hidden");
+});
     const languages = document.createElement("p");
     languages.textContent = item.from + " → " + item.to;
 
