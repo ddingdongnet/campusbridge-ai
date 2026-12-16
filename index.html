@@ -189,6 +189,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const translateSection = document.getElementById("translateSection");
   const inputLabel = document.getElementById("inputLabel");
   const swapButton = document.getElementById("swapButton");
+  console.log("Swap button:", swapButton);
 const fromLang = document.getElementById("fromLang");
 const toLang = document.getElementById("toLang");
   const historyList = document.getElementById("historyList");
@@ -238,6 +239,7 @@ renderHistory();
   renderHistory();
 });
   swapButton.onclick = function () {
+alert("Swap button works!");
   const oldFrom = fromLang.value;
   const oldTo = toLang.value;
 
