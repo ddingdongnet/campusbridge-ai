@@ -239,18 +239,17 @@ renderHistory();
   renderHistory();
 });
   swapButton.onclick = function () {
-  const oldFrom = fromLang.value;
-  const oldTo = toLang.value;
-alert("FROM: " + oldFrom + " | TO: " + oldTo);
-    
-  if (oldFrom === "Auto") return;
+  if (fromLang.value === "Auto") return;
 
-  fromLang.value = oldTo;
+  const oldFrom = fromLang.value;
+  fromLang.value = toLang.value;
   toLang.value = oldFrom;
-alert("AFTER: FROM " + fromLang.value + " | TO " + toLang.value);
-setTimeout(() => {
-  alert("LATER: FROM " + fromLang.value + " | TO " + toLang.value);
-}, 1000);
+
+  input.value = "";
+  result.textContent = "";
+  result.classList.add("hidden");
+  copyButton.classList.add("hidden");
+};
     
   input.value = "";
   result.textContent = "";
