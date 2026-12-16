@@ -239,10 +239,10 @@ renderHistory();
   renderHistory();
 });
   swapButton.onclick = function () {
-alert("Swap button works!");
   const oldFrom = fromLang.value;
   const oldTo = toLang.value;
-
+alert("FROM: " + oldFrom + " | TO: " + oldTo);
+    
   if (oldFrom === "Auto") return;
 
   fromLang.value = oldTo;
