@@ -237,20 +237,20 @@ renderHistory();
   localStorage.removeItem("translationHistory");
   renderHistory();
 });
-  swapButton.addEventListener("click", () => {
-  if (fromLang.value === "Auto") {
-    return;
-  }
+  swapButton.onclick = function () {
+  const oldFrom = fromLang.value;
+  const oldTo = toLang.value;
 
-  const temp = fromLang.value;
-  fromLang.value = toLang.value;
-  toLang.value = temp;
+  if (oldFrom === "Auto") return;
+
+  fromLang.value = oldTo;
+  toLang.value = oldFrom;
 
   input.value = "";
   result.textContent = "";
   result.classList.add("hidden");
   copyButton.classList.add("hidden");
-});
+};
   const placeholders = {
    translate: "Enter text you want to translate...",
     explain: "Enter a word, sentence or topic you want explained...",
