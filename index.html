@@ -248,6 +248,9 @@ alert("FROM: " + oldFrom + " | TO: " + oldTo);
   fromLang.value = oldTo;
   toLang.value = oldFrom;
 alert("AFTER: FROM " + fromLang.value + " | TO " + toLang.value);
+setTimeout(() => {
+  alert("LATER: FROM " + fromLang.value + " | TO " + toLang.value);
+}, 1000);
     
   input.value = "";
   result.textContent = "";
